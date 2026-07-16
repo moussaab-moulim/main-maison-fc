@@ -326,6 +326,10 @@ export const getAboutPage = async (uid: string, lang: string) => {
 
 export const getInstagramFeed = async () => {
   const endpoint = instagramFeedEndpoint(9);
+  if (!endpoint) {
+    return []
+  }
+  
   const feed = await (await fetch(endpoint)).json();
   return feed;
 };
